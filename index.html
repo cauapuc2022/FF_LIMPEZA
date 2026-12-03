@@ -223,13 +223,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     var larg=root.querySelector('.car-palco').offsetWidth, passo=Math.min(260,larg*0.34);
     itens.forEach(function(el,i){
       var d=((i-atual)%n+n)%n; if(d>n/2) d-=n;
-      var ad=Math.abs(d);
+      var ad=Math.abs(d), pulo=el._d!==undefined&&Math.abs(d-el._d)>1;
+      el._d=d;
+      if(pulo){el.style.transition='none';el.style.opacity=0;}
       el.style.transform='translateX('+(d*passo)+'px) translateZ('+(-ad*170)+'px) rotateY('+(-d*38)+'deg) scale('+(ad?0.86:1)+')';
       el.style.opacity=ad>1?0:(ad?0.55:1);
       el.style.filter=ad?'grayscale(.5)':'none';
       el.style.zIndex=10-ad;
       el.classList.toggle('ativo',ad===0);
       el.setAttribute('aria-hidden',ad?'true':'false');
+      if(pulo){var op=el.style.opacity;el.style.opacity=0;void el.offsetWidth;el.style.transition='';requestAnimationFrame(function(){el.style.opacity=ad>1?0:(ad?0.55:1);});}
     });
     dots.forEach(function(p,i){p.classList.toggle('ativo',i===atual);});
   }
